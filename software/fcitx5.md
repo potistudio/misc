@@ -2,10 +2,10 @@
 
 ## 選んだ理由
 - Wayland ネイティブ対応（text-input v3）と入力メソッドの柔軟さから IBus ではなく `fcitx5` を採用。
-- 入力メソッドとして `meltype`（既定）と `mozc` を併用。
+- 入力メソッドとして `meltype` を使用（Mozc を同梱しているため `fcitx5-mozc` は不要）。
 
 ## 導入・設定の要点
-- パッケージ: `fcitx5`, `fcitx5-mozc`, `fcitx5-gtk`, `fcitx5-qt`, `fcitx5-configtool` + `meltype`
+- パッケージ: `fcitx5`, `fcitx5-gtk`, `fcitx5-qt`, `fcitx5-configtool` + `meltype`
 - Meltype の導入方針:
   - `meltype` は Arch 公式・AUR ではなく **Meltype 公式の pacman リポジトリ** (`https://pkg.meltype.moe/arch/$arch`) から導入する（手動配置 `/opt/meltype` は使わない）
   - 初回のみ公開鍵 (`6841 1765 5A8D 1861 B301  E549 A8D0 AA87 CA89 20F5`) を `pacman-key --add` → `--lsign-key` で登録し、`/etc/pacman.conf` に `[meltype]` を追加する
@@ -32,7 +32,7 @@
 - プロファイル (`~/.config/fcitx5/profile`):
   - レイアウト: `us`
   - 既定 IM: `meltype`
-  - 登録順: `keyboard-us` → `meltype` → `mozc`
+  - 登録順: `keyboard-us` → `meltype`
 
 ## キーバインド
 

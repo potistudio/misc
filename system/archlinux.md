@@ -63,7 +63,7 @@
 | **ディスプレイ / コンポジタ** | Wayland + **[ShojiWM](../software/shojiwm.md)** (`shoji_wm --tty`)                    | バー: `shoji-bar-4` / X11 互換: `xorg-xwayland`                 |
 | **XDG ポータル**              | `xdg-desktop-portal-shojiwm` + `xdg-desktop-portal-gtk`                               | —                                                               |
 | **Qt 統合**                   | `qt6ct`                                                                               | `QT_QPA_PLATFORM=wayland;xcb`, `QT_QPA_PLATFORMTHEME=qt6ct`     |
-| **日本語入力 (IME)**          | [`fcitx5`](../software/fcitx5.md) + `meltype` / `fcitx5-mozc`                         | `QT_IM_MODULE=fcitx` / `GTK_IM_MODULE=fcitx`                    |
+| **日本語入力 (IME)**          | [`fcitx5`](../software/fcitx5.md) + `meltype`                                       | `QT_IM_MODULE=fcitx` / `GTK_IM_MODULE=fcitx`                    |
 | **サウンド**                  | PipeWire + WirePlumber                                                                | `pipewire-pulse` / `pipewire-alsa` / `pipewire-jack` 互換層あり |
 | **ターミナル**                | `kitty`                                                                               | —                                                               |
 | **スクリーンショット**        | `grim` + `slurp`                                                                      | —                                                               |

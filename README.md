@@ -20,7 +20,7 @@
 ### `software/`
 - [`software/_template.md`](software/_template.md) — 新規ページ用テンプレート
 - [`software/shojiwm.md`](software/shojiwm.md) — ShojiWM + `shoji-bar-4` 設定・キーバインド
-- [`software/fcitx5.md`](software/fcitx5.md) — fcitx5 + `meltype` / `mozc`・Wayland IME 設定
+- [`software/fcitx5.md`](software/fcitx5.md) — fcitx5 + `meltype`・Wayland IME 設定
 - [`software/grub.md`](software/grub.md) — GRUB 2 採用理由・Windows デュアルブート (100 MiB ESP) での構成メモ
 - [`software/nvidia.md`](software/nvidia.md) — NVIDIA ドライバ・VA-API・電源管理・GPU 開発方針 (CUDA / Vulkan / OpenCL)
 - [`software/vlc.md`](software/vlc.md) — VLC の最小プラグイン構成 (`vlc` + `vlc-plugin-ffmpeg`)
