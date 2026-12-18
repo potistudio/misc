@@ -25,5 +25,6 @@
 - [`software/nvidia.md`](software/nvidia.md) — NVIDIA ドライバ・VA-API・電源管理・GPU 開発方針 (CUDA / Vulkan / OpenCL)
 - [`software/vlc.md`](software/vlc.md) — VLC の最小プラグイン構成 (`vlc` + `vlc-plugin-ffmpeg`)
 - [`software/vivaldi.md`](software/vivaldi.md) — Vivaldi ブラウザ構成 (`vivaldi` + `vivaldi-ffmpeg-codecs`)・Wayland 起動設定
+- [`software/python.md`](software/python.md) — Python 環境方針（システム Python は pacman 管理、開発は `uv` 管理）
 
 > **Note**: このリポジトリは Public です。トークン・認証情報・プライベートなホスト名や IP 等はコミットしないよう注意してください。

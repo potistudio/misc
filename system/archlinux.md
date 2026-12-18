@@ -92,6 +92,7 @@
 | **JS / TS エコシステム**    | Node.js + `pnpm` + `Biome`                                             | —                                                 |
 | **C / C++ ビルド**          | GCC + Clang / CMake + Ninja / **`mold`**                               | 高速リンカとして `mold` を導入                    |
 | **Rust**                    | `rustup`                                                               | —                                                 |
+| **Python**                  | システム: `python` / 開発: `uv` ([方針](../software/python.md))        | システムは置換せず、venv・依存は `uv` 管理        |
 | **GPU 開発 / 計測**         | [ホスト常駐なし（オンデマンド運用）](../software/nvidia.md#gpu-開発ツールチェーン方針) | Python は `uv`、軽量計算は Vulkan、`nvcc` 必須時のみ `pixi`（分割 CUDA）またはコンテナ。`cuda` / `nsight-*` は常駐しない |
 | **VCS / GitHub**            | `git` + `git-lfs` + `gh` (GitHub CLI)                                  | —                                                 |
 | **エディタ / AI 開発**      | VS Code / T3 Code / Claude Code / Antigravity (`agy`) / `llama-server` | クラウド系エージェント + ローカル推論サーバー併用 |
