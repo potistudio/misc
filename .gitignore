@@ -1,0 +1,21 @@
+# Secrets & local-only files (safety net for public repo)
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.secret
+*.secrets
+*credentials*
+*.local
+*.local.*
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/

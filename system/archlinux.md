@@ -1,0 +1,92 @@
+# Arch Linux システム構成（選択・設計一覧）
+
+ハードウェア仕様・稼働時の使用率・OS 必須の既定コンポーネントを省き、**代替案の中から意図的に選択した構成要素のみ**をまとめたドキュメントです。
+
+---
+
+## 1. OS・カーネル・ブート
+
+| 領域 | 選択 | 設定・補足 |
+| :--- | :--- | :--- |
+| **ディストリビューション** | Arch Linux | Rolling Release |
+| **パッケージリポジトリ** | CachyOS (`x86-64-v3`) + Arch 公式 (`core`, `extra`, `multilib`) | `cachyos-v3` / `cachyos-core-v3` / `cachyos-extra-v3` / `cachyos` を優先配置 |
+| **AUR ヘルパー / 外部配布** | `yay` (`yay-bin`) のみ | Flatpak / Snap は未使用 |
+| **カーネル** | `linux-cachyos` | 標準 `linux` / `linux-lts` / `linux-zen` ではなく CachyOS カーネル |
+| **CPU スケジューラ** | 標準スケジューラ（`sched_ext` 無効） | `scx-scheds` / `scx-tools` は導入済み（切替可能状態） |
+| **GPU ドライバ** | `linux-cachyos-nvidia-open` | オープンカーネルモジュール版を採用。`mkinitcpio` で早期ロード (`nvidia nvidia_modeset nvidia_uvm nvidia_drm`) |
+| **ブートローダー** | GRUB 2 (`os-prober` 有効) | UEFI / Secure Boot 無効 / Windows デュアルブート |
+
+---
+
+## 2. ストレージ・メモリ・カーネルチューニング
+
+| 領域 | 選択 | 設定・補足 |
+| :--- | :--- | :--- |
+| **ルートファイルシステム** | `ext4` (`noatime`) | Btrfs / XFS 等ではなく ext4 |
+| **NTFS マウント方式** | カーネル `ntfs3` + `x-systemd.automount` | `nofail`, `windows_names`, `x-systemd.device-timeout=10s` でオンデマンド自動マウント |
+| **EFI マウント方式** | `/efi` + `x-systemd.automount` | アイドル 1 分でアンマウント (`x-systemd.idle-timeout=1min`) |
+| **スワップ構成** | `zram` (RAM 等倍, `zstd`, 優先度 100) + `/swapfile` (8 GiB, 優先度 10) | カーネル引数 `zswap.enabled=0` で zswap を無効化し zram に一本化 |
+| **OOM 対策** | `earlyoom` | カーネル OOM Killer 発動前に早期回避 |
+| **NVMe 省電力制御** | `nvme_core.default_ps_max_latency_us=0` | 省電力ステート移行による遅延・フリーズ回避 |
+| **GPU プロファイリング** | `NVreg_RestrictProfilingToAdminUsers=0` | `/etc/modprobe.d/` で一般ユーザーからの Nsight 計測を許可 |
+| **sysctl（ネットワーク）** | TCP BBR + `fq` | `tcp_fastopen=3`, `tcp_mtu_probing=1`, 送受信バッファ最大 16 MiB (`99-performance.conf`) |
+| **sysctl（I/O・VM）** | HDD 向け writeback 制限 + 開発向け VM 調整 | `dirty_background_bytes=64MB`, `dirty_bytes=256MB`, `vfs_cache_pressure=50`, `compaction_proactiveness=0`, `inotify.max_user_instances=8192` |
+| **sysctl（zram 最適化）** | ArchWiki 推奨プロファイル | `swappiness=180`, `watermark_boost_factor=0`, `watermark_scale_factor=125`, `page-cluster=0` (`99-vm-zram.conf`) |
+| **sysctl（CPU・緊急復旧）** | NMI Watchdog / Split-Lock 緩和を無効化 + Magic SysRq 全許可 | `nmi_watchdog=0`, `split_lock_mitigate=0`, `kernel.sysrq=1` (`99-magic-sysrq.conf`) |
+
+---
+
+## 3. デスクトップ・GUI スタック
+
+| 領域 | 選択 | 設定・補足 |
+| :--- | :--- | :--- |
+| **ログイン方式** | ディスプレイマネージャなし (`getty@tty1` 自動ログイン) | `/etc/systemd/system/getty@tty1.service.d/autologin.conf` |
+| **ディスプレイ / コンポジタ** | Wayland + **ShojiWM** (`shoji_wm --tty`) | バー: `shoji-bar-4` / X11 互換: `xorg-xwayland` |
+| **XDG ポータル** | `xdg-desktop-portal-shojiwm` + `xdg-desktop-portal-gtk` | — |
+| **Qt 統合** | `qt6ct` | `QT_QPA_PLATFORM=wayland;xcb`, `QT_QPA_PLATFORMTHEME=qt6ct` |
+| **日本語入力 (IME)** | `fcitx5` + `fcitx5-mozc` | `QT_IM_MODULE=fcitx` |
+| **サウンド** | PipeWire + WirePlumber | `pipewire-pulse` / `pipewire-alsa` / `pipewire-jack` 互換層あり |
+| **ターミナル** | `kitty` | — |
+| **スクリーンショット** | `grim` + `slurp` | — |
+| **クリップボード** | `wl-clipboard` + `cliphist` | — |
+| **鍵管理 / 認可エージェント** | `gnome-keyring` + `polkit-gnome` | — |
+| **フォント / カーソル** | `ttf-udev-gothic`, `inter-font`, `noto-fonts-cjk`, `noto-fonts-emoji`, `apple_cursor` | — |
+
+---
+
+## 4. ネットワーク・セキュリティ
+
+| 領域 | 選択 | 設定・補足 |
+| :--- | :--- | :--- |
+| **ネットワーク管理** | `NetworkManager` | `systemd-networkd` 単独ではなく NM を採用 |
+| **DNS / ローカル名前解決** | `systemd-resolved` + `avahi-daemon` (mDNS) | Tailscale MagicDNS 連携 |
+| **VPN / トンネル** | **Tailscale** + **cloudflared** | メッシュ VPN + Cloudflare Tunnel |
+| **ホスト側ファイアウォール** | なし（サービス無効） | `nft` / `iptables` パッケージのみ存在し、ルール適用サービスは未稼働 |
+
+---
+
+## 5. 開発ツールチェーン・ランタイム
+
+| 領域 | 選択 | 設定・補足 |
+| :--- | :--- | :--- |
+| **バージョン管理 (ツール)** | `mise` | Node.js (LTS), `pnpm`, `biome` を管理 |
+| **JS / TS エコシステム** | Node.js + `pnpm` + `Biome` | — |
+| **C / C++ ビルド** | GCC + Clang / CMake + Ninja / **`mold`** | 高速リンカとして `mold` を導入 |
+| **Rust** | `rustup` | — |
+| **GPU 開発 / 計測** | CUDA + Nsight Compute + Nsight Systems | — |
+| **VCS / GitHub** | `git` + `git-lfs` + `gh` (GitHub CLI) | — |
+| **エディタ / AI 開発** | VS Code / T3 Code / Claude Code / Antigravity (`agy`) / `llama-server` | クラウド系エージェント + ローカル推論サーバー併用 |
+| **モバイル開発・連携** | `android-tools` (`adb`) + `android-udev` | — |
+
+---
+
+## 6. アプリケーション・運用
+
+| 領域 | 選択 | 設定・補足 |
+| :--- | :--- | :--- |
+| **ブラウザ** | Vivaldi (+ `vivaldi-ffmpeg-codecs`) | — |
+| **コミュニケーション** | Vesktop | 公式 Discord ではなく Vesktop を採用 |
+| **メディア / 配信 / アーカイブ** | OBS Studio, VLC, FFmpeg (+ `libva-nvidia-driver`), PeaZip | — |
+| **互換 / VR / CAD・CAE** | Wine (+ `wine-nvidia-libs-bin`), WiVRn, SolidCraft, CalculiX | — |
+| **電源管理** | `power-profiles-daemon` + `nvidia-suspend/resume/hibernate` | — |
+| **定期メンテナンス** | `paccache.timer` + `fstrim.timer` | パッケージキャッシュ自動整理・週次 SSD TRIM |
