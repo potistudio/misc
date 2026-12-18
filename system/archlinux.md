@@ -28,7 +28,7 @@
 | 領域                        | 選択                                                            | 設定・補足                                                                                                    |
 | :-------------------------- | :-------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------ |
 | **ディストリビューション**  | Arch Linux                                                      |                                                                                                               |
-| **パッケージリポジトリ**    | CachyOS (`x86-64-v3`) + Arch 公式 (`core`, `extra`, `multilib`) | `cachyos-v3` / `cachyos-core-v3` / `cachyos-extra-v3` / `cachyos` を優先配置                                  |
+| **パッケージリポジトリ**    | CachyOS (`x86-64-v3`) + Arch 公式 (`core`, `extra`, `multilib`) | `cachyos-v3` / `cachyos-core-v3` / `cachyos-extra-v3` / `cachyos` を優先配置。Meltype 公式リポジトリを追加    |
 | **AUR ヘルパー / 外部配布** | `yay` (`yay-bin`) のみ                                          | Flatpak / Snap は未使用                                                                                       |
 | **カーネル**                | `linux-cachyos`                                                 | 標準 `linux` / `linux-lts` / `linux-zen` ではなく CachyOS カーネル                                            |
 | **CPU スケジューラ**        | 標準スケジューラ（`sched_ext` 無効）                            | `scx-scheds` / `scx-tools` は導入済み（切替可能状態）                                                         |
