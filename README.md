@@ -27,5 +27,6 @@
 - [`software/vivaldi.md`](software/vivaldi.md) — Vivaldi ブラウザ構成 (`vivaldi` + `vivaldi-ffmpeg-codecs`)・Wayland 起動設定
 - [`software/python.md`](software/python.md) — Python 環境方針（システム Python は pacman 管理、開発は `uv` 管理）
 - [`software/pikaur.md`](software/pikaur.md) — pikaur 導入方針・設定要点・シェルエイリアス
+- [`software/fontconfig.md`](software/fontconfig.md) — Fontconfig / フォントレンダリング設定（`hintnone` + グレースケールAA）
 
 > **Note**: このリポジトリは Public です。トークン・認証情報・プライベートなホスト名や IP 等はコミットしないよう注意してください。

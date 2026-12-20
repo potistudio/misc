@@ -69,7 +69,7 @@
 | **スクリーンショット**        | `grim` + `slurp`                                                                      | —                                                               |
 | **クリップボード**            | `wl-clipboard` + `cliphist`                                                           | —                                                               |
 | **鍵管理 / 認可エージェント** | `gnome-keyring` + `polkit-gnome`                                                      | —                                                               |
-| **フォント / カーソル**       | `ttf-udev-gothic`, `inter-font`, `noto-fonts-cjk`, `noto-fonts-emoji`, `apple_cursor` | —                                                               |
+| **フォント / カーソル**       | `ttf-udev-gothic`, `inter-font`, `noto-fonts-cjk`, `noto-fonts-emoji`, `apple_cursor` | [Fontconfig 設定](../software/fontconfig.md)（`hintnone` + グレースケールAA） |
 
 ---
 
