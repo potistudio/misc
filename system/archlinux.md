@@ -88,8 +88,8 @@
 
 | 領域                        | 選択                                                                   | 設定・補足                                        |
 | :-------------------------- | :--------------------------------------------------------------------- | :------------------------------------------------ |
-| **バージョン管理 (ツール)** | `mise`                                                                 | Node.js (LTS), `pnpm`, `biome` を管理             |
-| **JS / TS エコシステム**    | Node.js + `pnpm` + `Biome`                                             | —                                                 |
+| **バージョン管理 (ツール)** | `mise`                                                                 | Node.js (LTS), `pnpm`, `biome` を管理（Vite+ の env 管理は system-first で委譲） |
+| **JS / TS エコシステム**    | Node.js + `pnpm` + `Biome` + Vite+ ([方針](../software/vite-plus.md))   | Vite+ はプロジェクトツールチェーン用途              |
 | **C / C++ ビルド**          | GCC + Clang / CMake + Ninja / **`mold`**                               | 高速リンカとして `mold` を導入                    |
 | **Rust**                    | `rustup`                                                               | —                                                 |
 | **Python**                  | システム: `python` / 開発: `uv` ([方針](../software/python.md))        | システムは置換せず、venv・依存は `uv` 管理        |

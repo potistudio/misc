@@ -28,5 +28,6 @@
 - [`software/python.md`](software/python.md) — Python 環境方針（システム Python は pacman 管理、開発は `uv` 管理）
 - [`software/pikaur.md`](software/pikaur.md) — pikaur 導入方針・設定要点・シェルエイリアス
 - [`software/fontconfig.md`](software/fontconfig.md) — Fontconfig / フォントレンダリング設定（`hintnone` + グレースケールAA）
+- [`software/vite-plus.md`](software/vite-plus.md) — Vite+ 環境方針（Node/PM 管理は mise に一本化、Vite+ はツールチェーン用途・`vp env off` で system-first）
 
 > **Note**: このリポジトリは Public です。トークン・認証情報・プライベートなホスト名や IP 等はコミットしないよう注意してください。
