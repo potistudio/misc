@@ -23,9 +23,7 @@
 
 ## メモ
 
-- `libdisplay-info` は 0.3 系が必要（ShojiWM が `libdisplay-info.so.3` にリンクし、上流の `libdisplay-info-sys` も `< 0.4` を要求）。Arch のリポジトリは 0.4.0 に更新済みのため、2026-12-23 時点では Arch Linux Archive の `libdisplay-info-0.3.0-1` を導入している。`pacman -Syu` で 0.4 に上がると新しい ShojiWM が起動しなくなるので注意（必要なら `IgnorePkg = libdisplay-info` で固定、上流の 0.4 対応を待つ）。
 - 画面共有やスクリーンショットを正常に動かすため、`xdg-desktop-portal` の `ScreenCast` / `Screenshot` を、明示的に `shojiwm` へ向ける必要がある。
-- 背景ぼかし（ウィンドウ・レイヤー/ポップアップ背面・`ext-background-effect`）は、毎フレームのメインスレッド負荷が重いため、無効化している。
 
 ## 参考
 
